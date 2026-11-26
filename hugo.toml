@@ -3,10 +3,11 @@ locale = 'en-us'
 title = 'David R. Hanson'
 uglyURLs = true
 disableKinds = [ "rss", "sitemap", "taxonomy", "term" ]
-cleanDestinationDir = true
 enableGitInfo = true
 [security]
   allowContent = ['^text/html$', '^text/markdown$']
+  [security.exec]
+    allow = ['^(dart-)?sass$', '^go$', '^git$', '^node$', '^postcss$', '^tailwindcss$']
 [frontmatter]
   lastmod = [ ':fileModTime', ':git', ':default' ]
 [page]
@@ -23,6 +24,8 @@ enableGitInfo = true
     target = 'assets/notwatching/hugo_stats.json'
 theme = [ "hugo-utilities" ]
 [build]
+  [build.cleanDestinationDir]
+    enable = true
   [build.buildStats]
     enable = true
   [[build.cachebusters]]
